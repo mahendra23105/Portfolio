@@ -34,6 +34,16 @@ const linkedin = 'https://linkedin.com/in/mahendra-patel-b70922297';
       <section class="contact" id="contact"><div class="contact-mark">MP<span>.</span></div><div class="section-kicker">LET’S MAKE SOMETHING CLEAR</div><h2>Have a question<br />worth <em>exploring?</em></h2><p>I’m open to analyst internships and entry-level opportunities. I’d love to hear from you.</p><a class="button button-lime" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`} target="_blank" rel="noreferrer">Say hello <span>↗</span></a><div class="contact-links"><a href={linkedin} target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={github} target="_blank" rel="noreferrer">GITHUB ↗</a><a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`} target="_blank" rel="noreferrer">EMAIL ↗</a></div><div class="contact-orbit"></div></section>
     </main>
     <footer><a class="wordmark" href="#home">Mahendra Patel<span>.</span></a><span>DESIGNED WITH CURIOSITY · AHMEDABAD, INDIA</span><span>© 2026 MAHENDRA PATEL</span></footer>
+    <script is:inline>
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    </script>
   </body>
 </html>
 <style is:global>
